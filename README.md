@@ -72,6 +72,7 @@ RoomManager 每 100 毫秒推进房间。每个在线玩家都收到全班公共
 
 ### 参考文档
 
+- [项目架构图、当前进展与后续工作](docs/architecture.md)
 - [工程目录](docs/tree.md)
 - [微信小游戏、TapTap 小游戏、Android 与 iOS 原生构建](docs/platforms.md)
 - [Spine 动画、插槽、帧事件和音频替换表](docs/assets.md)
