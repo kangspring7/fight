@@ -1,0 +1,16 @@
+{
+  "name": "classroom-client",
+  "uuid": "89c18ce0-1615-4b2c-b133-cd92240708f0",
+  "private": true,
+  "creator": {
+    "version": "3.8.6"
+  },
+  "scripts": {
+    "sync": "node sync-protocol.cjs",
+    "check": "node sync-protocol.cjs --check && tsc --noEmit --strict -p tsconfig.check.json"
+  },
+  "devDependencies": {
+    "@cocos/creator-types": "^3.8.6",
+    "typescript": "^5.6.3"
+  }
+}

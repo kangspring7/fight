@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e6">
+<title>上课偷吃大作战 · 课堂试玩</title>
+<style>
+:root{color-scheme:light;--paper:#f7f2e6;--ink:#29352e;--line:#b6b6a3;--red:#a83427;--dark:#263b31;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(#b2aa9030 1px,transparent 1px);background-size:100% 32px}
+main{width:min(1120px,94vw);margin:clamp(14px,3vh,36px) auto 22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:4px solid var(--dark);border-bottom:1px solid var(--line);padding:13px 0 15px}
+h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:clamp(27px,4.4vw,49px);font-weight:900;letter-spacing:.035em;line-height:1.2;margin:0}
+.mode-group{display:flex;padding:3px;background:#e6e5d6;border:1px solid #c1c4b4;border-radius:10px;flex-shrink:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.mode-group button{font-size:14px;letter-spacing:.03em;padding:9px 15px;background:transparent;border:0;border-radius:7px}
+.mode-group button[aria-pressed=true]{background:var(--dark);color:#fff9e8}
+figure{margin:16px 0 0;border:1px solid var(--dark);border-radius:9px;overflow:hidden;background:var(--dark);box-shadow:0 5px 0 #38503d19}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none;user-select:none}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;color:#fff9e8;font-size:14px}
+#phase{display:flex;align-items:center;gap:9px;font-weight:600}#phase:before{content:"";width:8px;height:8px;border-radius:100%;background:#edd16c}
+#scrub{width:min(24vw,210px);height:3px;background:#67766a;border-radius:4px;overflow:hidden;margin-left:auto}
+#fill{height:100%;width:0;background:#e5c782}#time{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+footer{display:flex;align-items:center;gap:12px;padding:16px 0 0;flex-wrap:wrap}
+footer button{border:1px solid #a7ac9c;background:#fcf8ec;border-radius:6px;padding:8px 13px;font-size:14px}
+#record{background:#faf1df;border-color:#b18261;font-weight:600}#record:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--red)}
+button:disabled{opacity:.6;cursor:default}button:focus-visible,canvas:focus-visible,a:focus-visible{outline:3px solid #b44f30;outline-offset:2px}#debug[aria-pressed=true]{background:var(--dark);color:white}
+#hint{margin:0 auto 0 0;font-size:14px;line-height:1.55}#status{min-height:1.5em;color:#863725;margin:9px 0 0;font-size:14px}#download{color:var(--dark);font-size:14px}
+@media(max-width:620px){main{width:94vw}header{align-items:flex-start;flex-wrap:wrap;gap:13px}figure{margin-top:12px}figcaption{padding:10px 11px;gap:7px;font-size:12px}#hint{width:100%}footer{gap:8px;padding-top:12px}.mode-group button{padding:7px 12px}.mode-group{border-radius:6px}}
+
+[hidden]{display:none!important}
+button,input,select{font:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bf5635}
+#setup,#queue,#desk,#results{background:#fcf9ef;border:1px solid #c2c3b0;border-radius:9px;padding:14px 18px;margin-top:13px}
+.settings-line,.action-line,.deskline,.choices,.target-list{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.settings-line label,#options label{font-size:14px;color:#45554b}
+select,input{border:1px solid #aeb4a2;border-radius:5px;background:#fffdf5;padding:6px 8px;color:var(--ink)}
+#nickname{width:8em}#joinCode{width:6em}#server{width:min(290px,78vw)}
+#setup button,#queue button,#desk button,#results button,#quizSheet button{padding:9px 15px;border-radius:6px;background:#fbf7eb;border:1px solid #a4ae9d;font-weight:600}
+#setup .primary,#queue .primary,#desk .primary,#results .primary{color:var(--paper);background:var(--dark);border-color:var(--dark)}
+#setup .action-line,#options>div{margin-top:12px}#options{margin-top:10px;font-size:14px}
+#options summary{cursor:pointer;color:#526354}#pool{display:flex;gap:10px;flex-wrap:wrap}#pool label{display:flex;align-items:center;gap:3px}
+.gamefig{position:relative}#quizSheet{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(90%,530px);color:var(--ink);background:#fff8e6fa;border:2px solid var(--dark);border-radius:10px;padding:14px 18px;box-shadow:0 6px 22px #18251c33}
+#quizSheet p{margin:.5em 0;font-weight:600}#quizSheet .choices button{padding:7px 10px}
+#sequence{display:flex;gap:6px;flex-wrap:wrap}#sequence span{background:#e9eadb;padding:4px 9px;border-radius:4px;font-size:13px}
+#sequence .current{background:#294b38;color:#fff8df}#sequence .done{opacity:.67}
+#desk p,#queue p,#results p{margin:0 0 9px}#ownFood{height:8px;width:130px;accent-color:#527754}
+#targets{margin-top:12px}#focusHint{font-size:14px;color:#97472b}#eat,#water{touch-action:none;user-select:none;-webkit-user-select:none}
+#queue,#results{font-size:15px}#status{min-height:1.2em}
+#desk .deskline{justify-content:space-between;margin-bottom:8px}#desk .action-line>button{padding:8px 10px}
+@media(max-width:620px){#setup,#queue,#desk,#results{padding:10px}.settings-line,.action-line,.deskline{gap:6px}#quizSheet{padding:8px 10px;font-size:12px}#quizSheet p{margin:.2em 0}#quizSheet .choices button{font-size:12px;padding:4px} .gamefig{margin-top:8px}}
+#phase.warning{color:#ffe3ac}#phase.warning:before{background:#ff8f68}
+#quizWait{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:92%;padding:10px 15px;background:#fff8e9f7;border:1px solid #ad9673;border-radius:8px;color:#3c493b;box-shadow:0 3px 12px #27342229}
+#waitingFor{overflow-wrap:anywhere}#waitClock{white-space:nowrap;font-variant-numeric:tabular-nums}
+.in-class #desk .action-line button{min-height:44px}
+@media (orientation:landscape) and (max-height:540px){
+ .in-class main{width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,26vw,250px);column-gap:8px;padding:6px max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left))}
+ .in-class header{display:none}.in-class .gamefig,.in-class #desk{margin:0}
+ .in-class .gamefig{align-self:start}.in-class #desk{padding:8px;font-size:12px;max-height:calc(100vh - 12px);overflow:auto}
+ .in-class #desk .action-line{display:grid;grid-template-columns:1fr 1fr;gap:4px}.in-class #desk .action-line button{padding:4px 2px;min-height:40px}
+ .in-class #desk .deskline{gap:5px}.in-class #sequence span{font-size:11px;padding:2px 4px}.in-class #focusHint{font-size:12px}
+ .in-class footer,.in-class #status{grid-column:1/-1}.in-class figcaption{padding:7px 10px}
+}
+</style></head><body><main>
+<header><h1>上课偷吃大作战</h1>
+<nav class="mode-group" aria-label="试玩模式"><button id="manual" aria-pressed="true">游戏课堂</button><button id="auto" aria-pressed="false">五秒演示</button></nav></header>
+<section id="setup" aria-label="开课设置">
+<div class="settings-line"><label>昵称 <input id="nickname" maxlength="12" value="同桌"></label>
+<label>真人匹配 <select id="party"><option value="2">双人</option><option value="3">三人</option><option value="4" selected>四人</option></select></label>
+<label>每人食物 <select id="length"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select> 份</label></div>
+<div class="action-line"><button id="match" class="primary">开始匹配</button><button id="practice">单人练习 · 3 位 AI</button><button id="create">创建好友房</button><label><input id="joinCode" aria-label="四位房间号" placeholder="四位房号" maxlength="4" inputmode="numeric"></label><button id="join">加入</button></div>
+<details id="options"><summary>食物候选与联机地址</summary><div id="pool"></div><div><label>房间服务 <input id="server" spellcheck="false"></label></div></details></section>
+<section id="queue" hidden><p id="queueText"></p><button id="startRoom" class="primary" hidden>现在开课</button> <button id="cancelQueue">退出等候</button></section>
+<figure class="gamefig"><canvas id="classroom" width="1280" height="720" tabindex="0" aria-label="课堂，按住空格只控制自己的座位，按 B 举书挡住食物"></canvas>
+<section id="quizSheet" aria-label="随堂抽查" hidden><b id="quizClock"></b><p id="quizPrompt"></p><div class="choices" id="quizChoices"></div></section>
+<aside id="quizWait" aria-label="全班等待回答" hidden><strong id="waitingFor" role="status"></strong><span id="waitClock"></span></aside>
+<figcaption><span id="phase">正在准备教室</span><div id="scrub" aria-hidden="true"><div id="fill"></div></div><span id="time"></span></figcaption></figure>
+<section id="desk" aria-label="我的课桌" hidden><div class="deskline"><b id="seatName"></b><div id="sequence"></div><progress id="ownFood" max="1" value="0" aria-label="当前食物进度"></progress></div>
+<p id="focusHint"></p><div class="action-line"><button id="eat" class="primary">按住偷吃 · 空格</button><button id="cover">举书遮挡 · B</button><button id="gaze">盯人转移视线</button><button id="water">按住喝水</button><button id="hand">举手答题</button><button id="phone">甩出手机</button><button id="shout">喊下课</button><button id="early" hidden>立即结算</button><button id="leave">离开本局</button></div>
+<div id="targets" class="target-list" hidden></div></section>
+<section id="results" hidden><b>下课成绩单</b><ol id="scores"></ol><button class="primary" id="again">返回大厅</button></section>
+<footer><p id="hint">单人练习可离线开课。匹配等待选定人数入座，其余座位由 AI 补齐。</p>
+<button id="sound" aria-pressed="true">声音 · 开</button><button id="debug" aria-pressed="false" hidden>坐标拾取 · D</button><button id="record" hidden disabled>录制导出 WebM</button><a id="download" hidden download="classroom_demo.webm">保存 WebM</a></footer>
+<p id="status" role="status" aria-live="polite"></p>
+</main><script>
+"use strict";
+const imageSources = ["{{CALM_IMAGE}}", "{{ANGRY_IMAGE}}"];
+const spriteSources = {{SPRITES}};
+const soundtrackSources = {{AUDIO}};
+{{GAME_BUNDLE}}
+{{SOUND_SCRIPT}}
+{{PLAYABLE_SCRIPT}}
+</script></body></html>

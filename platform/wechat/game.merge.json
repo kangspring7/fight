@@ -1,0 +1,8 @@
+{
+  "deviceOrientation": "landscape",
+  "networkTimeout": {
+    "request": 12000,
+    "connectSocket": 12000,
+    "downloadFile": 45000
+  }
+}

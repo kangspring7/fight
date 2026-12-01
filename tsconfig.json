@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "lib": [
+      "ES2021",
+      "DOM"
+    ],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "paths": {
+      "cc": [
+        "./tests/shims/cc-env-mock.ts"
+      ]
+    }
+  },
+  "include": [
+    "server/src/**/*.ts",
+    "shared/**/*.ts",
+    "tests/e2e-self-check.ts",
+    "scripts/playable-game.ts",
+    "scripts/serve-playable.ts"
+  ]
+}

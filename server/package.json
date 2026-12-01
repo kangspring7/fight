@@ -1,0 +1,5 @@
+{
+  "name": "classroom-room-server", "version": "1.0.0", "private": true,
+  "scripts": {"start": "tsx src/index.ts", "dev": "tsx watch src/index.ts", "check": "tsc --noEmit --strict"},
+  "dependencies": {"ws": "^8.18.0"}
+}

@@ -1,0 +1,10 @@
+node_modules/
+.idea/
+.venv/
+__pycache__/
+.DS_Store
+client/library/
+client/local/
+client/temp/
+client/profiles/
+client/build/
